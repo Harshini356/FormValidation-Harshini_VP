@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Success</title>
+<style>
+ body {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  background: #ffffff; /* white background */
+  font-family: system-ui, sans-serif;
+  color: #0f172a; /* very dark blue for text */
+  text-align: center;
+}
+  .box {
+  background: #ffffff; /* white box background */
+  border: 1px solid #cbd5e1; /* light gray border */
+  padding: 24px;
+  border-radius: 12px;
+  max-width: 500px;
+  color: #0f172a; /* dark text inside the box */
+}
+  h1 {
+  font-size: 1.6rem;
+  margin-bottom: 10px;
+  color: #2563eb; /* blue accent for heading */
+}
+ p {
+  color: #334155; /* dark gray for paragraph text */
+}
+a {
+  color: #3b82f6;
+  text-decoration: underline;
+}
+button {
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  color: white;
+  margin-left: 20px;
+  padding: 10px 18px;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  box-shadow: 0 4px 8px rgba(239, 68, 68, 0.4);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+  user-select: none;
+}
+button:hover {
+  background: linear-gradient(135deg, #b91c1c, #ef4444);
+  box-shadow: 0 6px 12px rgba(239, 68, 68, 0.6);
+}
+</style>
+</head>
+<body>
+  <div class="box">
+    <h1>🎉 Submitted Successfully!</h1>
+    <p>Thanks for joining the Student Club.</p>
+    <a href="index.html" style="color:#3b82f6; text-decoration:underline;">⬅ Back to Form</a>
+    <button type="button" id="exitBtn" aria-label="Exit" title="Exit" 
+  style="
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    font-weight: 700;
+    font-size: 1rem;
+    color: white;
+    background: linear-gradient(135deg, #EF4444, #B91C1C);
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(239, 68, 68, 0.4);
+    cursor: pointer;
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+    user-select: none;
+  "
+  onmouseover="this.style.background='linear-gradient(135deg, #B91C1C, #EF4444)'; this.style.boxShadow='0 6px 12px rgba(239, 68, 68, 0.6)';"
+  onmouseout="this.style.background='linear-gradient(135deg, #EF4444, #B91C1C)'; this.style.boxShadow='0 4px 8px rgba(239, 68, 68, 0.4)';"
+  onclick="window.location.href='login.html';"
+>
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-log-out" aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+    <polyline points="16 17 21 12 16 7"/>
+    <line x1="21" y1="12" x2="9" y2="12"/>
+  </svg>
+  Exit
+</button>
+
+  </div>
+</body>
+</html>

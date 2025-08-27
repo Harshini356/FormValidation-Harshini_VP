@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Student Club Sign-Up</title>
+<style>
+  :root {
+    --bg:#f0f4f8;
+    --card:#fff;
+    --ink:#333;
+    --muted:#666;
+    --ok:#2a9d8f;
+    --bad:#e63946;
+    --warn:#f4a261;
+    --ring:#3a86ff;
+  }
+  * {box-sizing: border-box;}
+  body {
+    margin:0;
+    background: var(--bg);
+    font-family: Arial, sans-serif;
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    justify-content:center;
+    align-items:center;
+  }
+  .card {
+    width:min(720px,90vw);
+    background:var(--card);
+    border:1px solid #1f2937;
+    border-radius:20px;
+    padding:28px;
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+  h1 { margin:0 0 6px; font-size:1.5rem; }
+  p.sub { margin:0 0 18px; color:var(--muted); font-size:.95rem; }
+  form { display:grid; gap:14px; }
+  .row {
+    display:grid; gap:14px; grid-template-columns:1fr;
+  }
+  @media (min-width:720px) {
+    .row {
+      grid-template-columns:1fr 1fr;
+    }
+  }
+  label { display:block; font-weight:600; margin:0 0 6px; }
+  .field {
+    background:#0b1020;
+    border:1px solid #233146;
+    border-radius:12px;
+    padding:12px;
+    color:var(--ink);
+    width:100%;
+  }
+  .field {
+  background-color: #fefefe; /* Light background color for input fields */
+  color: var(--ink);         /* Keep text color consistent */
+  border: 1px solid #ccc;    /* Optional: light border for input */
+}
+
+  .msg { font-size:.85rem; margin-top:6px; }
+  .msg.bad { color:var(--bad); }
+  .msg.ok { color:var(--ok); }
+  .msg.warn { color:var(--warn); }
+  .muted { color:var(--muted); font-size:.85rem; }
+  .strength {
+    height:8px; background:#0b1020;
+    border-radius:999px; overflow:hidden;
+    border:1px solid #233146;
+  }
+  .bar {
+    height:100%; width:0%; transition:width .25s ease;
+  }
+  .bar.weak { background:var(--bad); }
+  .bar.fair { background:var(--warn); }
+  .bar.good { background:#22c55e; }
+  .bar.strong { background:#06b6d4; }
+  button {
+    cursor:pointer;
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+    color:white;
+    border:none;
+    padding:12px 16px;
+    border-radius:12px;
+    font-weight:700;
+  }
+  button:disabled {
+    opacity:.5;
+    cursor:not-allowed;
+  }
+  .req {
+    color:var(--warn);
+    font-weight:700;
+    margin-left:6px;
+  }
+  .error-summary {
+    background:rgba(239,68,68,.15);
+    border:1px solid rgba(239,68,68,.35);
+    padding:10px 12px;
+    border-radius:12px;
+    display:none;
+  }
+  .success {
+    display:none;
+    background:rgba(16,185,129,.15);
+    border:1px solid rgba(16,185,129,.35);
+    padding:12px;
+    border-radius:12px;
+  }
+  /* Make password input full width on grid with two columns */
+  .password-full {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+</style>
+</head>
+<body>
+  <div class="card" role="region" aria-labelledby="title">
+    <h1 id="title">Student Club Sign-Up</h1>
+    <p class="sub">Join our campus club! Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
+
+    <div class="error-summary" id="errorSummary" aria-live="polite"></div>
+    <div class="success" id="successMsg" aria-live="polite">🎉 Submitted! Thanks for joining.</div>
+
+    <form id="form" novalidate>
+      <div>
+        <label for="name">Full Name <span class="req">*</span></label>
+        <input id="name" name="name" class="field" autocomplete="name" placeholder="e.g., Harshini Palani" required>
+        <div class="msg" id="nameMsg"></div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="roll">Roll Number <span class="req">*</span> <span class="muted">(e.g., 21AD0402)</span></label>
+          <input id="roll" name="roll" class="field" placeholder="21AD0402" required>
+          <div class="msg" id="rollMsg"></div>
+        </div>
+        <div>
+          <label for="phone">Mobile (India) <span class="req">*</span></label>
+          <input id="phone" name="phone" class="field" inputmode="numeric" autocomplete="tel" placeholder="+91 9876543210" required>
+          <div class="msg" id="phoneMsg"></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="dob">Date of Birth <span class="req">*</span></label>
+          <input id="dob" name="dob" class="field" type="text" placeholder="YYYY-MM-DD" required>
+          <div class="msg" id="dobMsg"></div>
+        </div>
+        <div>
+          <label for="email">Email <span class="req">*</span></label>
+          <input id="email" name="email" class="field" type="email" autocomplete="email" placeholder="you@kpriet.ac.in" required>
+          <div class="msg" id="emailMsg"></div>
+        </div>
+      </div>
+
+      <div>
+        <label style="display:block; font-weight:600; margin:0 0 6px;">Gender <span class="req">*</span></label>
+        <div style="display: flex; gap: 18px;">
+          <label><input type="radio" name="gender" id="gender-male" value="Male" required> Male</label>
+          <label><input type="radio" name="gender" id="gender-female" value="Female"> Female</label>
+          <label><input type="radio" name="gender" id="gender-other" value="Other"> Other</label>
+        </div>
+        <div class="msg" id="genderMsg"></div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="year">Year <span class="req">*</span></label>
+          <select id="year" name="year" class="field" required>
+            <option value="" disabled selected>Select your year</option>
+            <option value="1st Year">1st Year</option>
+            <option value="2nd Year">2nd Year</option>
+            <option value="3rd Year">3rd Year</option>
+            <option value="4th Year">4th Year</option>
+          </select>
+          <div class="msg" id="yearMsg"></div>
+        </div>
+        <div>
+          <label for="department">Department <span class="req">*</span></label>
+          <input id="department" name="department" class="field" placeholder="e.g., Computer Science and Engineering" required />
+          <div class="msg" id="departmentMsg"></div>
+        </div>
+      </div>
+
+      <div>
+        <label for="interestSelect">Club Interest / Preferred Activity <span class="req">*</span></label>
+        <select id="interestSelect" name="interestSelect" class="field" required>
+          <option value="" disabled selected>Select an interest</option>
+          <option value="Event Management">Event Management</option>
+          <option value="Technical Workshops">Technical Workshops</option>
+          <option value="Marketing">Marketing</option>
+          <option value="Sports and Games">Sports and Games</option>
+          <option value="Cultural Activities">Cultural Activities</option>
+          <option value="Community Service">Community Service</option>
+          <option value="Creative Arts">Creative Arts</option>
+          <option value="Others">Others</option>
+        </select>
+      </div>
+
+      <div class="password-full">
+        <label for="password">Password <span class="req">*</span> <span class="muted">(8+ chars, upper/lower/number/symbol)</span></label>
+        <input id="password" name="password" class="field" type="password" autocomplete="new-password" required>
+        <div class="strength" aria-hidden="true"><div class="bar" id="strengthBar"></div></div>
+        <div class="msg" id="passMsg"></div>
+      </div>
+
+      <div>
+        <label for="confirm">Confirm Password <span class="req">*</span></label>
+        <input id="confirm" name="confirm" class="field" type="password" autocomplete="new-password" required>
+        <div class="msg" id="confirmMsg"></div>
+      </div>
+
+      <div>
+        <label for="url">Portfolio URL (optional)</label>
+        <input id="url" name="url" class="field" inputmode="url" placeholder="https://example.com">
+        <div class="msg" id="urlMsg"></div>
+      </div>
+
+      <div>
+        <label>
+          <input type="checkbox" id="terms" required>
+          I agree to the club rules and privacy policy <span class="req">*</span>
+        </label>
+        <div class="msg" id="termsMsg"></div>
+      </div>
+
+      <button id="submitBtn" type="submit" disabled>Submit</button>
+    </form>
+  </div>
+
+<script>
+(function(){
+  const $ = (id) => document.getElementById(id);
+
+  const form = $("form");
+  const submitBtn = $("submitBtn");
+  const strengthBar = $("strengthBar");
+
+  const fields = {
+    name: $("name"),
+    email: $("email"),
+    phone: $("phone"),
+    dob: $("dob"),
+    roll: $("roll"),
+    year: $("year"),
+    department: $("department"),
+    password: $("password"),
+    confirm: $("confirm"),
+    url: $("url"),
+    terms: $("terms")
+  };
+
+  const msgs = {
+    name: $("nameMsg"),
+    email: $("emailMsg"),
+    phone: $("phoneMsg"),
+    dob: $("dobMsg"),
+    roll: $("rollMsg"),
+    year: $("yearMsg"),
+    department: $("departmentMsg"),
+    pass: $("passMsg"),
+    confirm: $("confirmMsg"),
+    url: $("urlMsg"),
+    terms: $("termsMsg"),
+    gender: $("genderMsg")
+  };
+
+  function scorePassword(pw){
+    if(!pw) return 0;
+    let score = 0;
+    if(pw.length >= 8) score++;
+    if(/[A-Z]/.test(pw)) score++;
+    if(/[a-z]/.test(pw)) score++;
+    if(/\d/.test(pw)) score++;
+    if(/[^A-Za-z0-9]/.test(pw)) score++;
+    if(pw.length >= 12) score++;
+    return Math.min(score, 5);
+  }
+
+  function setMsg(el, text, state){
+    const box = msgs[el];
+    box.textContent = text || "";
+    box.className = "msg" + (state ? " " + state : "");
+  }
+
+  function renderStrength(){
+    const s = scorePassword(fields.password.value);
+    const widths = ["0%","25%","40%","60%","80%","100%"];
+    strengthBar.style.width = widths[s];
+    strengthBar.className = "bar " + (s<=1 ? "weak" : s<=3 ? "fair" : s===4 ? "good" : "strong");
+  }
+
+  const validators = {
+    name(){
+      const v = fields.name.value.trim();
+      if(!v){ setMsg("name","Name is required.","bad"); return false; }
+      if(!/^[A-Za-z][A-Za-z\s.'-]{1,48}$/.test(v)){ setMsg("name","Use letters/spaces only (2–49 chars).","bad"); return false; }
+      setMsg("name","Looks good.","ok"); return true;
+    },
+    email() {
+      const emailVal = fields.email.value.trim();
+      const rollVal = fields.roll.value.trim();
+
+      if (!emailVal) {
+        setMsg("email", "Email is required.", "bad");
+        return false;
+      }
+      if (!rollVal) {
+        setMsg("email", "Please enter roll number first.", "bad");
+        return false;
+      }
+
+      const domainPattern = /^[^\s@]+@kpriet\.ac\.in$/i;
+      if (!domainPattern.test(emailVal)) {
+        setMsg("email", "Please use your official @kpriet.ac.in email.", "bad");
+        return false;
+      }
+
+      const prefix = emailVal.split('@')[0];
+
+      if (prefix.toLowerCase() !== rollVal.toLowerCase()) {
+        setMsg("email", "Email prefix must match your roll number.", "bad");
+        return false;
+      }
+
+      setMsg("email", "Great!", "ok");
+      return true;
+    },
+    phone(){
+      const v = fields.phone.value.trim();
+      if(!v){ setMsg("phone","Mobile number is required.","bad"); return false; }
+      if(!/^(?:\+?91[-\s]?|0)?[6-9]\d{9}$/.test(v)){ setMsg("phone","Enter a valid Indian number (e.g., +91 9876543210).","bad"); return false; }
+      setMsg("phone","✓ Valid.","ok"); return true;
+    },
+    dob(){
+      const v = fields.dob.value.trim();
+      if(!v){ setMsg("dob","DOB is required.","bad"); return false; }
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(v)){ setMsg("dob","Enter in YYYY-MM-DD format.","bad"); return false; }
+      const dob = new Date(v);
+      if(isNaN(dob.getTime())){ setMsg("dob","Invalid date.","bad"); return false; }
+      const age = (new Date()).getFullYear() - dob.getFullYear();
+      if(age < 18) { setMsg("dob","You must be at least 18 years old.","bad"); return false; }
+      setMsg("dob",`Age verified (${age}).`,"ok");
+      return true;
+    },
+    roll(){
+      const v = fields.roll.value.trim();
+      if(!v){ setMsg("roll","Roll number is required.","bad"); return false; }
+      if(!/^\d{2}[A-Za-z]{2}\d{2,4}$/.test(v)){ setMsg("roll","Format: 2 digits + 2 letters + 2-4 digits (e.g., 21AD0402).","bad"); return false; }
+      setMsg("roll","Roll number accepted.","ok");
+      return true;
+    },
+    year(){
+      const v = fields.year.value;
+      if(!v){ setMsg("year","Year is required.","bad"); return false; }
+      setMsg("year","Looks good.","ok");
+      return true;
+    },
+    department(){
+      const v = fields.department.value.trim();
+      if(!v){ setMsg("department","Department is required.","bad"); return false; }
+      setMsg("department","Looks good.","ok");
+      return true;
+    },
+    gender(){
+      const selected = document.querySelector('input[name="gender"]:checked');
+      if(!selected){ setMsg("gender", "Please select your gender.", "bad"); return false; }
+      setMsg("gender", "Thank you!", "ok");
+      return true;
+    },
+    password(){
+      const v = fields.password.value;
+      renderStrength();
+      if(!v){ setMsg("pass","Password is required.","bad"); return false; }
+      let missing = [];
+      if(v.length < 8) missing.push("8+ characters");
+      if(!/[A-Z]/.test(v)) missing.push("an uppercase letter");
+      if(!/[a-z]/.test(v)) missing.push("a lowercase letter");
+      if(!/\d/.test(v)) missing.push("a number");
+      if(!/[^A-Za-z0-9]/.test(v)) missing.push("a symbol");
+      if(missing.length){
+        setMsg("pass","Missing: " + missing.join(", "), "bad");
+        return false;
+      }
+      const s = scorePassword(v);
+      setMsg("pass", s <= 2 ? "Weak password." : s === 3 ? "Fair." : s === 4 ? "Good." : "Strong!", "warn");
+      return true;
+    },
+    confirm(){
+      const v = fields.confirm.value;
+      if(!v){ setMsg("confirm","Please re-enter the password.","bad"); return false; }
+      if(v !== fields.password.value){ setMsg("confirm","Passwords do not match.","bad"); return false; }
+      setMsg("confirm","Matched.","ok");
+      return true;
+    },
+    url(){
+      const v = fields.url.value.trim();
+      if(!v){ setMsg("url","Optional.",""); return true; }
+      try {
+        new URL(v);
+        setMsg("url","Looks valid.","ok");
+        return true;
+      } catch {
+        setMsg("url","Please enter a valid URL (include http/https).","bad");
+        return false;
+      }
+    },
+    terms(){
+      if(!fields.terms.checked){ setMsg("terms","You must agree before submitting.","bad"); return false; }
+      setMsg("terms","Thanks!","ok");
+      return true;
+    }
+  };
+
+  const allKeys = Object.keys(validators);
+
+  function updateSubmitState(){
+    const valid = allKeys.every(k => validators[k]());
+    submitBtn.disabled = !valid;
+    return valid;
+  }
+
+  // Input event listeners for live validation
+  fields.name.addEventListener("input", () => { validators.name(); updateSubmitState(); });
+  fields.email.addEventListener("input", () => { validators.email(); updateSubmitState(); });
+  fields.phone.addEventListener("input", () => { validators.phone(); updateSubmitState(); });
+  fields.dob.addEventListener("change", () => { validators.dob(); updateSubmitState(); });
+  fields.roll.addEventListener("input", () => { validators.roll(); updateSubmitState(); });
+  fields.year.addEventListener("change", () => { validators.year(); updateSubmitState(); });
+  fields.department.addEventListener("input", () => { validators.department(); updateSubmitState(); });
+  fields.password.addEventListener("input", () => { validators.password(); validators.confirm(); updateSubmitState(); });
+  fields.confirm.addEventListener("input", () => { validators.confirm(); updateSubmitState(); });
+  fields.url.addEventListener("input", () => { validators.url(); updateSubmitState(); });
+  fields.terms.addEventListener("change", () => { validators.terms(); updateSubmitState(); });
+
+  document.querySelectorAll('input[name="gender"]').forEach(radio => {
+    radio.addEventListener('change', () => {
+      validators.gender();
+      updateSubmitState();
+    });
+  });
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const bads = [];
+    allKeys.forEach(k => { if (!validators[k]()) bads.push(k); });
+    if (bads.length) {
+      submitBtn.disabled = true;
+      alert("Please fix the following: " + bads.join(", ").toUpperCase());
+      return;
+    }
+
+    // On successful validation, redirect or show success message
+    // For demo, just show success message
+   window.location.href = "success.html";
+
+
+    // Optionally reset form
+    // form.reset();
+  });
+
+  renderStrength();
+  updateSubmitState();
+})();
+</script>
+</body>
+</html>
